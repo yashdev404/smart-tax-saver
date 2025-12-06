@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTax Saver - Interactive Dashboard</title>
+    
+    <!-- 1. EXTERNAL LIBRARIES  -->
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- 2. LINK TO CUSTOM CSS FILE -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-stone-900 text-white shadow-lg backdrop-blur-md bg-opacity-95">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-coins text-emerald-400 text-xl"></i>
+                <span class="font-bold text-lg tracking-wide">SmartTax<span class="text-emerald-400 font-light">Saver</span></span>
+                <span class="text-xs bg-stone-700 text-stone-300 px-2 py-0.5 rounded ml-2 border border-stone-600">India FY 24-25</span>
+            </div>
+            <div class="hidden md:flex gap-6 text-sm font-medium">
+                <a href="#profile" class="hover:text-emerald-400 transition">Profile</a>
+                <a href="#analysis" class="hover:text-emerald-400 transition">Analysis</a>
+                <a href="#advisor" class="hover:text-emerald-400 transition">Advisor</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 py-8 space-y-12 max-w-6xl">
+
+        <!-- Intro Text -->
+        <section class="text-center max-w-2xl mx-auto space-y-3">
+            <h1 class="text-3xl md:text-4xl font-bold text-stone-800">Optimize Your Tax Liability</h1>
+            <p class="text-stone-500 leading-relaxed">
+                Welcome to your interactive tax planning dashboard. Enter your financial details below to instantly compare the 
+                <strong>Old Regime</strong> vs. <strong>New Regime</strong>. We analyze your income and investments to calculate your exact liability.
+            </p>
+        </section>
+
+        <!-- SECTION 1: Financial Profile -->
+        <section id="profile" class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+            <div class="bg-stone-100 px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+                <h2 class="text-lg font-semibold text-stone-700"><i class="fas fa-user-circle mr-2 text-stone-500"></i> Financial Profile</h2>
+                <button onclick="app.resetForm()" class="text-xs text-stone-500 hover:text-red-500 transition underline">Reset Data</button>
+            </div>
+            
+            <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Income Column -->
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-bold text-stone-700">Annual Gross Income</label>
+                        <p class="text-xs text-stone-400">Total salary + other income sources before deductions.</p>
+                        <div class="input-group relative flex items-center">
+                            <span class="absolute left-4 text-stone-400 font-bold rupee-symbol">₹</span>
+                            <input type="number" id="incomeInput" class="w-full pl-10 pr-4 py-3 bg-stone-50 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-semibold text-stone-800 placeholder-stone-400" placeholder="e.g. 1200000">
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 flex gap-3 items-start">
+                        <i class="fas fa-info-circle text-blue-500 mt-1"></i>
+                        <p class="text-xs text-blue-800 leading-relaxed">
+                            <strong>Note:</strong> A Standard Deduction of <span class="rupee-symbol">₹</span>50,000 is automatically applied to both Old and New Regimes for salaried individuals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Deductions Column -->
+                <div class="space-y-5">
+                    <h3 class="text-sm font-bold text-stone-400 uppercase tracking-wider border-b border-stone-100 pb-2">Tax Saving Investments (Old Regime)</h3>
+                    
+                    <!-- 80C -->
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <label class="text-sm font-medium text-stone-600">Section 80C (PPF, ELSS, LIC)</label>
+                            <span class="text-xs text-stone-400 bg-stone-100 px-2 rounded">Max: <span class="rupee-symbol">₹</span>1.5L</span>
+                        </div>
+                        <div class="input-group relative">
+                            <span class="absolute left-3 top-2.5 text-stone-400 text-sm rupee-symbol">₹</span>
+                            <input type="number" id="inv80c" class="w-full pl-8 py-2 border border-stone-200 rounded focus:ring-1 focus:ring-emerald-500 outline-none text-sm" placeholder="0">
+                        </div>
+                    </div>
+
+                    <!-- 80D -->
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <label class="text-sm font-medium text-stone-600">Section 80D (Health Insurance)</label>
+                            <span class="text-xs text-stone-400 bg-stone-100 px-2 rounded">Max: <span class="rupee-symbol">₹</span>25k</span>
+                        </div>
+                        <div class="input-group relative">
+                            <span class="absolute left-3 top-2.5 text-stone-400 text-sm rupee-symbol">₹</span>
+                            <input type="number" id="inv80d" class="w-full pl-8 py-2 border border-stone-200 rounded focus:ring-1 focus:ring-emerald-500 outline-none text-sm" placeholder="0">
+                        </div>
+                    </div>
+
+                    <!-- NPS -->
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <label class="text-sm font-medium text-stone-600">NPS (80CCD 1B)</label>
+                            <span class="text-xs text-stone-400 bg-stone-100 px-2 rounded">Max: <span class="rupee-symbol">₹</span>50k</span>
+                        </div>
+                        <div class="input-group relative">
+                            <span class="absolute left-3 top-2.5 text-stone-400 text-sm rupee-symbol">₹</span>
+                            <input type="number" id="invNps" class="w-full pl-8 py-2 border border-stone-200 rounded focus:ring-1 focus:ring-emerald-500 outline-none text-sm" placeholder="0">
+                        </div>
+                    </div>
+
+                    <!-- Home Loan -->
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <label class="text-sm font-medium text-stone-600">Home Loan Interest (Sec 24)</label>
+                            <span class="text-xs text-stone-400 bg-stone-100 px-2 rounded">Max: <span class="rupee-symbol">₹</span>2L</span>
+                        </div>
+                        <div class="input-group relative">
+                            <span class="absolute left-3 top-2.5 text-stone-400 text-sm rupee-symbol">₹</span>
+                            <input type="number" id="invHome" class="w-full pl-8 py-2 border border-stone-200 rounded focus:ring-1 focus:ring-emerald-500 outline-none text-sm" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="px-6 py-4 bg-stone-50 border-t border-stone-200 flex justify-end">
+                <button onclick="app.analyzeTax()" class="bg-stone-800 text-white hover:bg-emerald-600 hover:shadow-lg transition-all duration-300 px-8 py-3 rounded-lg font-bold flex items-center gap-2 transform active:scale-95">
+                    <span>Run Analysis</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: The Verdict (Analysis) -->
+        <section id="analysis" class="hidden space-y-8 animate-fade-in">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="max-w-xl">
+                    <h2 class="text-2xl font-bold text-stone-800">Analysis Result</h2>
+                    <p class="text-stone-500 text-sm mt-1">
+                        Based on your income of <span id="displayIncome" class="font-bold text-stone-800"></span>, here is the breakdown.
+                    </p>
+                </div>
+                <!-- Recommendation Badge -->
+                <div id="recommendationBadge" class="bg-emerald-100 text-emerald-800 px-4 py-2 rounded-full font-bold text-sm border border-emerald-200 flex items-center gap-2 shadow-sm">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="recommendationText">Recommending...</span>
+                </div>
+            </div>
+
+            <!-- Comparison Cards & Charts -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Card: Old Regime -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm relative overflow-hidden group hover:border-emerald-300 transition">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-stone-300 group-hover:bg-emerald-500 transition"></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-bold text-stone-700">Old Regime</h3>
+                        <i class="fas fa-landmark text-stone-300 text-2xl group-hover:text-emerald-100 transition"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-xs text-stone-400 uppercase font-bold tracking-wider">Tax Payable</p>
+                        <p id="oldTaxDisplay" class="text-3xl font-bold text-stone-800">₹0</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-stone-100 text-sm text-stone-500 flex justify-between">
+                        <span>Deductions:</span>
+                        <span id="oldDeductionsDisplay" class="font-semibold">₹0</span>
+                    </div>
+                </div>
+
+                <!-- Card: New Regime -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm relative overflow-hidden group hover:border-emerald-300 transition">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-stone-300 group-hover:bg-emerald-500 transition"></div>
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-bold text-stone-700">New Regime</h3>
+                        <i class="fas fa-rocket text-stone-300 text-2xl group-hover:text-emerald-100 transition"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-xs text-stone-400 uppercase font-bold tracking-wider">Tax Payable</p>
+                        <p id="newTaxDisplay" class="text-3xl font-bold text-stone-800">₹0</p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-stone-100 text-sm text-stone-500 flex justify-between">
+                        <span>Standard Ded.:</span>
+                        <span class="font-semibold"><span class="rupee-symbol">₹</span>50,000</span>
+                    </div>
+                </div>
+
+                <!-- Card: Savings -->
+                <div class="bg-stone-800 text-white p-6 rounded-xl shadow-lg relative overflow-hidden flex flex-col justify-center items-center text-center">
+                    <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                    <p class="text-emerald-400 font-bold text-sm uppercase tracking-widest mb-2">Total Savings</p>
+                    <p id="savingsDisplay" class="text-4xl font-bold mb-2">₹0</p>
+                    <p class="text-stone-400 text-xs">By choosing the recommended regime</p>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+                <h3 class="text-lg font-bold text-stone-700 mb-6">Visual Comparison</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Bar Chart: Tax Comparison -->
+                    <div>
+                        <h4 class="text-xs font-bold text-stone-400 uppercase text-center mb-4">Liability Comparison</h4>
+                        <div class="chart-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Doughnut Chart: Tax vs Income -->
+                    <div class="relative">
+                        <h4 class="text-xs font-bold text-stone-400 uppercase text-center mb-4">Net Income Distribution (Best Option)</h4>
+                        <div class="chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Advisor (Optimization) -->
+        <section id="advisor" class="hidden space-y-6 animate-fade-in">
+            <div class="bg-stone-50 border-l-4 border-yellow-400 p-6 rounded-r-xl shadow-sm">
+                <h2 class="text-xl font-bold text-stone-800 mb-2"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i> Tax Optimization Advisor</h2>
+                <p class="text-stone-600 text-sm">
+                    Below are opportunities to save more tax if you opt for the Old Regime in the future.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="advisorCards">
+                <!-- Advisor cards injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-8 mt-12">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p class="mb-2">&copy; 2025 SmartTax Saver. Educational Purpose Only.</p>
+            <p class="text-xs text-stone-600">Calculations based on Indian Income Tax Rules FY 2024-25. Consult a CA for professional filing.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

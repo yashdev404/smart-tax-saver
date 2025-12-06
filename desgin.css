@@ -1,0 +1,41 @@
+/* Custom Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fafaf9; /* Stone 50 */
+    color: #1c1917; /* Stone 900 */
+}
+
+/* Chart Container Styling Rules  */
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px; 
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px; /* Base height */
+    max-height: 400px;
+}
+
+@media (min-width: 768px) {
+    .chart-container {
+        height: 350px;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Input Styling */
+.input-group {
+    transition: all 0.3s ease;
+}
+.input-group:focus-within {
+    transform: translateY(-2px);
+}
+.rupee-symbol {
+    font-family: sans-serif;
+}
